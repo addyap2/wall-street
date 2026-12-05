@@ -1277,6 +1277,11 @@ section { padding: clamp(2.25rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem); }
 /* Video variant: layered poster + ambient video in a 9:16 frame */
 .affiche__poster--video { position: relative; aspect-ratio: 9 / 16; width: 100%; }
 .affiche__poster--video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Several featured blocks: space them out (only after a visible one) */
+.affiche > .affiche__grid:not([hidden]) ~ .affiche__grid { margin-top: clamp(3rem, 7vw, 5.5rem); }
+/* Vertical reel: keep the 9:16 frame to a sensible height */
+.affiche__poster--reel { max-width: 360px; justify-self: center; }
+.affiche__poster--reel .events__video-badge { left: auto; right: 12px; } /* clear of the title */
 .affiche__text .eyebrow { margin-bottom: .8rem; }
 .affiche__text h2 {
   font-family: var(--font-display);
