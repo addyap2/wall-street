@@ -1123,6 +1123,8 @@ section { padding: clamp(2.25rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem); }
 .hours { list-style: none; margin-bottom: .3rem; }
 .hours li { display: flex; justify-content: space-between; gap: .8rem; padding: .35rem 0; border-bottom: 1px dashed rgba(58,75,135,.18); font-size: .92rem; }
 .hours li:last-child { border-bottom: none; }
+.hours-special { margin: .2rem 0 .4rem; padding: .45rem .6rem; border-radius: 8px; background: rgba(232,84,102,.1); color: var(--blue-ink); font-size: .82rem; font-weight: 600; line-height: 1.35; }
+.hours-special[hidden] { display: none; }
 .hours li span:first-child { color: var(--ink-soft); font-family: var(--font-cond); text-transform: uppercase; letter-spacing: .03em; font-size: .82rem; }
 .hours li span:last-child { font-weight: 700; color: var(--blue-ink); white-space: nowrap; }
 
