@@ -1,0 +1,119 @@
+/* ============================================================
+   CHRISTMAS THEME — active only while <html> has .xmas
+   (set by xmas.js from 1 Dec to 6 Jan). Brand colours stay;
+   pine green and gold join the coral red for the season.
+   ============================================================ */
+html.xmas {
+  --xmas-pine: #1F6B4A;
+  --xmas-gold: #E8B84A;
+}
+
+/* ---------- String of lights under the header ---------- */
+html.xmas .site-header::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  bottom: -11px;
+  height: 14px;
+  pointer-events: none;
+  /* wire + bulbs: four colours repeating every 120px */
+  background:
+    radial-gradient(circle 4.5px at 15px 9px,  #ff5a6e 98%, transparent) 0 0 / 120px 14px repeat-x,
+    radial-gradient(circle 4.5px at 45px 9px,  #ffd166 98%, transparent) 0 0 / 120px 14px repeat-x,
+    radial-gradient(circle 4.5px at 75px 9px,  #4fd18b 98%, transparent) 0 0 / 120px 14px repeat-x,
+    radial-gradient(circle 4.5px at 105px 9px, #7fb4ff 98%, transparent) 0 0 / 120px 14px repeat-x,
+    linear-gradient(rgba(28,34,48,.55), rgba(28,34,48,.55)) 0 3px / 100% 1.5px no-repeat;
+  filter: drop-shadow(0 0 4px rgba(255,220,150,.75));
+}
+html.xmas.motion .site-header::after {
+  animation: xmas-twinkle 2.4s ease-in-out infinite alternate;
+}
+@keyframes xmas-twinkle {
+  0%   { filter: drop-shadow(0 0 2px rgba(255,220,150,.4)) brightness(.85); }
+  100% { filter: drop-shadow(0 0 7px rgba(255,220,150,.95)) brightness(1.15); }
+}
+
+/* ---------- Santa hat on the header logo ---------- */
+html.xmas .site-header .brand { position: relative; display: inline-block; }
+.xmas-hat { display: none; }
+html.xmas .xmas-hat {
+  display: block;
+  position: absolute;
+  width: 38px; height: auto;
+  top: -6px; left: -9px;
+  transform: rotate(-18deg);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.18));
+}
+
+/* ---------- Hero greeting ---------- */
+.xmas-greeting { display: none; }
+html.xmas .xmas-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin-bottom: .9rem;
+  padding: .35rem 1rem .4rem;
+  border-radius: 999px;
+  background: var(--xmas-pine);
+  color: #fff;
+  font-family: var(--font-script);
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  line-height: 1.2;
+  box-shadow: 0 8px 20px rgba(31,107,74,.28);
+}
+html.xmas .xmas-greeting__star { color: var(--xmas-gold); font-family: var(--font-body); font-size: .9em; }
+
+/* Festive touches on brand elements */
+html.xmas .hero__tag::after { content: "  ✦  Joyeuses fêtes"; color: var(--xmas-pine); }
+html.xmas[lang="en"] .hero__tag::after { content: "  ✦  Happy holidays"; }
+html.xmas .btn--primary { box-shadow: 0 10px 24px rgba(210,58,80,.32), 0 0 0 3px rgba(232,184,74,.35); }
+
+/* ---------- Snowfall over the hero ---------- */
+.xmas-snow { display: none; }
+html.xmas .xmas-snow {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+html.xmas .xmas-snow span {
+  position: absolute;
+  top: -900px; bottom: 0; left: -420px; right: -420px;
+  background-repeat: repeat;
+  opacity: .9;
+}
+/* Three depths of flakes; tinted so they read on the cream background. */
+html.xmas .xmas-snow span:nth-child(1) {
+  background-image:
+    radial-gradient(circle 2px at 20px 30px,  #fff 95%, transparent),
+    radial-gradient(circle 1.5px at 140px 90px, #fff 95%, transparent),
+    radial-gradient(circle 2px at 80px 170px, #fff 95%, transparent);
+  background-size: 200px 200px;
+  filter: drop-shadow(0 0 1.5px rgba(58,75,135,.55));
+}
+html.xmas .xmas-snow span:nth-child(2) {
+  background-image:
+    radial-gradient(circle 3px at 60px 50px,  #fff 95%, transparent),
+    radial-gradient(circle 2.5px at 230px 190px, #fff 95%, transparent);
+  background-size: 300px 300px;
+  filter: drop-shadow(0 0 2px rgba(58,75,135,.5));
+}
+html.xmas .xmas-snow span:nth-child(3) {
+  background-image:
+    radial-gradient(circle 4px at 120px 80px, #fff 95%, transparent),
+    radial-gradient(circle 3.5px at 330px 300px, #fff 95%, transparent);
+  background-size: 420px 420px;
+  filter: drop-shadow(0 0 2px rgba(58,75,135,.45)) blur(.4px);
+}
+html.xmas.motion .xmas-snow span:nth-child(1) { animation: xmas-fall-1 18s linear infinite; }
+html.xmas.motion .xmas-snow span:nth-child(2) { animation: xmas-fall-2 13s linear infinite; }
+html.xmas.motion .xmas-snow span:nth-child(3) { animation: xmas-fall-3 9s linear infinite; }
+@keyframes xmas-fall-1 { to { transform: translate3d(200px, 400px, 0); } }
+@keyframes xmas-fall-2 { to { transform: translate3d(-300px, 600px, 0); } }
+@keyframes xmas-fall-3 { to { transform: translate3d(420px, 840px, 0); } }
+
+/* Reduced motion: no falling snow, steady lights (just a few still flakes). */
+html.xmas:not(.motion) .xmas-snow { opacity: .5; }

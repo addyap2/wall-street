@@ -38,6 +38,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="motion.css" />
+  <link rel="stylesheet" href="xmas.css" />
+  <script src="xmas.js"></script>
 
   <!-- Motion bootstrap: opt IN to animation only when the visitor
        has not requested reduced motion. Runs before paint (no FOUC). -->
@@ -684,6 +686,8 @@
   <!-- ===== HERO ===== -->
   <section class="hero" id="contenu">
     <div class="hero__inner">
+      <!-- Christmas greeting: shown only while xmas.js sets html.xmas (1 Dec – 6 Jan) -->
+      <p class="xmas-greeting"><span class="xmas-greeting__star" aria-hidden="true">✦</span><span data-en="Merry Christmas from Wall Street">Joyeux Noël au Wall Street</span><span class="xmas-greeting__star" aria-hidden="true">✦</span></p>
       <p class="hero__kicker">Bar · Brasserie · Good Times</p>
       <h1 class="hero__title">
         <span class="hero__line-wrap"><span class="hero__line">WALL</span></span>
