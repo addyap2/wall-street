@@ -113,28 +113,15 @@ fillYear();
 // ===== Open-now live status (from real opening hours) =====
 // Minutes from midnight. Fri/Sat close at 01:00 (=1500, next day).
 // Dim fermé · Mon–Thu 08:00–00:00 · Fri–Sat 08:00–01:00
-// Date-specific exceptions (YYYY-MM-DD → [open, close] or null) override the week.
 (function () {
   const statusEls = document.querySelectorAll('[data-status]');
   if (!statusEls.length) return;
 
-  const week = {
+  const sch = {
     0: null,  // Dimanche fermé
     1: [480, 1440], 2: [480, 1440], 3: [480, 1440], 4: [480, 1440], // Lun–Jeu 8h–00h
     5: [480, 1500], 6: [480, 1500]  // Ven–Sam 8h–01h
   };
-  const special = {
-    // Ouvertures exceptionnelles, dimanches de décembre 16h–minuit
-    '2026-12-06': [960, 1440], '2026-12-13': [960, 1440], '2026-12-20': [960, 1440]
-  };
-  function hoursOn(date) {
-    const key = date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
-    return Object.prototype.hasOwnProperty.call(special, key) ? special[key] : week[date.getDay()];
-  }
-  function dayOffset(n) {
-    const t = new Date();
-    return new Date(t.getFullYear(), t.getMonth(), t.getDate() + n);
-  }
 
   const i18n = {
     fr: {
@@ -163,10 +150,10 @@ fillYear();
     }
   };
 
-  function nextOpen() {
+  function nextOpen(fromDay) {
     for (let i = 1; i <= 7; i++) {
-      const h = hoursOn(dayOffset(i));
-      if (h) return { day: dayOffset(i).getDay(), offset: i, opens: h[0] };
+      const d = (fromDay + i) % 7;
+      if (sch[d]) return { day: d, offset: i, opens: sch[d][0] };
     }
     return null;
   }
@@ -176,8 +163,8 @@ fillYear();
     const now = new Date();
     const day = now.getDay();
     const mins = now.getHours() * 60 + now.getMinutes();
-    const today = hoursOn(dayOffset(0));
-    const yest = hoursOn(dayOffset(-1));
+    const today = sch[day];
+    const yest = sch[(day + 6) % 7];
 
     let open = today ? mins >= today[0] && mins < today[1] : false;
     if (!open && yest && yest[1] > 1440 && mins < yest[1] - 1440) open = true; // early-morning spill
@@ -188,7 +175,7 @@ fillYear();
     } else if (today && mins < today[0]) {
       text = L.opensAt(L.fmt(today[0]));
     } else {
-      const nxt = nextOpen();
+      const nxt = nextOpen(day);
       const when = nxt.offset === 1 ? L.tomorrow : L.days[nxt.day];
       text = L.opensWhen(when, L.fmt(nxt.opens));
     }
@@ -459,20 +446,9 @@ function wsActiveWeek() {
       }
       const dateEl = cell.querySelector('.agenda__date');
       if (dateEl) dateEl.textContent = cellDate.toLocaleDateString(locale, { day: 'numeric', month: 'short' });
-      // one-off evening shows (data-date, comma-separated for several dates) only
-      // appear on their own dates; otherwise data-off / data-off-en, or "—"
+      // one-off evening shows (data-date) only appear on their own date
       const showEl = cell.querySelector('.agenda__show[data-date]');
-      if (showEl) {
-        const on = showEl.getAttribute('data-date').split(',').some(function (ds) {
-          const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ds.trim());
-          return m && new Date(+m[1], +m[2] - 1, +m[3]).getTime() === cellDate.getTime();
-        });
-        if (!on) {
-          const off = document.documentElement.lang === 'en' ? showEl.getAttribute('data-off-en') : showEl.getAttribute('data-off');
-          showEl.textContent = off || '—';
-        }
-        if (showEl.hasAttribute('data-off')) cell.classList.toggle('agenda__day--closed', !on);
-      }
+      if (showEl && wsMenuDate(showEl) - cellDate !== 0) showEl.textContent = '—';
       // highlight today; keep every day this week (incl. past) fully visible
       cell.classList.remove('is-today', 'is-past');
       if (cellDate.getTime() === today.getTime()) cell.classList.add('is-today');

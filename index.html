@@ -111,10 +111,7 @@
         ],
         "opens": "08:00",
         "closes": "01:00"
-      },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "16:00", "closes": "23:59", "validFrom": "2026-12-06", "validThrough": "2026-12-06" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "16:00", "closes": "23:59", "validFrom": "2026-12-13", "validThrough": "2026-12-13" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "16:00", "closes": "23:59", "validFrom": "2026-12-20", "validThrough": "2026-12-20" }
+      }
     ],
     "priceRange": "€€",
     "hasMenu": {
@@ -610,7 +607,7 @@
       { "@type": "Question", "name": "Y a-t-il des options végétariennes ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui, plusieurs : salades, planches, pizzas et tempura de légumes. Pour toute question sur un allergène, demandez à l'équipe." } },
       { "@type": "Question", "name": "Diffusez-vous tous les matchs ?", "acceptedAnswer": { "@type": "Answer", "text": "On retransmet les grands matchs sur grand écran TV : rugby, foot, Ligue des Champions et les grands rendez-vous. Le programme du moment est sur nos réseaux." } },
       { "@type": "Question", "name": "Y a-t-il une terrasse ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui — une terrasse pour prendre un verre ou manger au soleil, à deux pas du centre de Fréjus." } },
-      { "@type": "Question", "name": "Quels sont vos horaires ?", "acceptedAnswer": { "@type": "Answer", "text": "Du lundi au jeudi de 8h à minuit, vendredi et samedi de 8h à 1h. Fermé le dimanche, sauf ouvertures exceptionnelles les dimanches 6, 13 et 20 décembre 2026 de 16h à minuit." } }
+      { "@type": "Question", "name": "Quels sont vos horaires ?", "acceptedAnswer": { "@type": "Answer", "text": "Du lundi au jeudi de 8h à minuit, vendredi et samedi de 8h à 1h. Fermé le dimanche." } }
     ]
   }
   </script>
@@ -660,15 +657,6 @@
       <span></span><span></span><span></span>
     </button>
   </header>
-
-  <!-- ===== TONIGHT EVENT BAR (à la Une — links to #affiche, auto-hides with it) ===== -->
-  <a class="event-bar" href="#affiche" id="eventBar" data-until="2026-12-20" data-expires="2026-12-21T00:30:00+01:00" aria-label="Ouvertures exceptionnelles les dimanches 6, 13 et 20 décembre, de 16h à minuit — en savoir plus" data-en-aria="Special Sunday openings on 6, 13 and 20 December, 4pm to midnight — find out more">
-    <span class="event-bar__inner">
-      <span class="event-bar__tag"><span class="event-bar__pulse" aria-hidden="true"></span><span data-en="Sundays">Dimanches</span></span>
-      <span class="event-bar__text"><strong data-en="6, 13 &amp; 20 Dec">6, 13 &amp; 20 déc.</strong> <span class="event-bar__sep" aria-hidden="true">·</span> <span class="event-bar__long"><span data-en="special openings">ouvertures exceptionnelles</span> <span class="event-bar__sep" aria-hidden="true">·</span></span> <span data-en="4pm–midnight">16h–minuit</span></span>
-      <span class="event-bar__cta" data-en="See ↓">Voir ↓</span>
-    </span>
-  </a>
 
   <!-- mobile menu -->
   <div class="mobile-menu" id="mobileMenu" hidden>
@@ -769,35 +757,6 @@
        Several .affiche__grid blocks can sit in the section, each with its own
        data-until; keep the section's data-until on the latest one. -->
   <section class="affiche" id="affiche" data-until="2027-09-11" data-expires="2027-09-12T00:00:00+02:00">
-    <div class="affiche__grid" data-until="2026-12-20" data-expires="2026-12-21T00:30:00+01:00">
-      <figure class="affiche__poster">
-        <picture><source srcset="images/dimanches-decembre.webp" type="image/webp" /><img src="images/dimanches-decembre.jpg" alt="Affiche : ouvertures exceptionnelles du Wall Street les dimanches 6, 13 et 20 décembre, de 16h à minuit" width="1080" height="1348" loading="eager" decoding="async" /></picture>
-      </figure>
-      <div class="affiche__text">
-        <span class="eyebrow" data-en="Coming up">À l'affiche</span>
-        <h2 data-en="Open on Sundays in December">Ouvert le dimanche en décembre</h2>
-        <p class="affiche__lede" data-en="Special openings for the festive season: Wall Street opens its doors on three Sundays in December, from 4pm until midnight &mdash; drinks, food and good times in Fréjus.">Ouvertures exceptionnelles pour les fêtes&nbsp;: le Wall Street vous ouvre ses portes trois dimanches de décembre, de 16h à minuit &mdash; un verre, de quoi manger et la bonne ambiance à Fréjus.</p>
-        <ul class="affiche__facts">
-          <li>
-            <span class="affiche__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg></span>
-            <span data-en="Sundays 6, 13 &amp; 20 December">Dimanches 6, 13 &amp; 20 décembre</span>
-          </li>
-          <li>
-            <span class="affiche__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
-            <span data-en="From 4pm to midnight">De 16h à minuit</span>
-          </li>
-          <li>
-            <span class="affiche__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span>36 rue de l'Intendance, Fréjus</span>
-          </li>
-        </ul>
-        <div class="affiche__cta">
-          <a href="tel:+33498135445" class="btn btn--primary" data-en="Book a table">Réserver une table</a>
-          <a href="#infos" class="btn btn--ghost" data-en="Find us">Nous trouver</a>
-        </div>
-      </div>
-    </div>
-
     <!-- La Nocturne by Hayasa — 5 Saturdays, May–Sept 2027 -->
     <div class="affiche__grid" id="nocturne" data-until="2027-09-11" data-expires="2027-09-12T00:00:00+02:00">
       <figure class="affiche__poster affiche__poster--video affiche__poster--reel">
@@ -1189,7 +1148,7 @@
         <div class="agenda__head"><span class="agenda__dow" data-en="Sunday">Dimanche</span><span class="agenda__date"></span></div>
         <div class="agenda__item agenda__item--show">
           <span class="agenda__tag" data-en="Evening">En soirée</span>
-          <span class="agenda__show" data-date="2026-12-06,2026-12-13,2026-12-20" data-off="Fermé" data-off-en="Closed" data-en="Open 4pm–midnight 🎄">Ouvert de 16h à minuit 🎄</span>
+          <span class="agenda__show" data-en="Closed">Fermé</span>
         </div>
       </li>
     </ul>
@@ -1317,7 +1276,7 @@
           <span class="faq__q-text" data-en="What are your opening hours?">Quels sont vos horaires&nbsp;?</span>
           <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
-        <div class="faq__a"><p data-en="Monday to Thursday 8am to midnight, Friday and Saturday 8am to 1am. Closed on Sundays — except for special openings on Sundays 6, 13 and 20 December, 4pm to midnight.">Du lundi au jeudi de 8h à minuit, vendredi et samedi de 8h à 1h. Fermé le dimanche — sauf ouvertures exceptionnelles les dimanches 6, 13 et 20 décembre, de 16h à minuit.</p></div>
+        <div class="faq__a"><p data-en="Monday to Thursday 8am to midnight, Friday and Saturday 8am to 1am. Closed on Sundays.">Du lundi au jeudi de 8h à minuit, vendredi et samedi de 8h à 1h. Fermé le dimanche.</p></div>
       </details>
     </div>
   </section>
@@ -1339,7 +1298,6 @@
           <li><span data-en="Fri – Sat">Ven – Sam</span><span data-en="8am – 1am">8h00 – 01h00</span></li>
           <li><span data-en="Sunday">Dimanche</span><span data-en="Closed">Fermé</span></li>
         </ul>
-        <p class="hours-special" data-until="2026-12-20" data-expires="2026-12-21T00:30:00+01:00" data-en="🎄 Special openings Sundays 6, 13 &amp; 20 Dec, 4pm – 12am">🎄 Ouvert exceptionnellement les dimanches 6, 13 &amp; 20 déc., 16h00 – 00h00</p>
         <span class="info-note" data-en="Terrace · vegetarian options">Terrasse · options végétariennes</span>
       </div>
       <div class="info-card info-card--accent">

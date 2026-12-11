@@ -2,6 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/blog/ouvert-le-dimanche-decembre-frejus", "destination": "/blog", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
