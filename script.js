@@ -202,12 +202,12 @@ fillYear();
 
   const META = {
     fr: {
-      title: 'Wall Street — Pub Restaurant à Fréjus',
-      desc: 'Wall Street, bar · brasserie · pub restaurant à Fréjus. Concerts live & DJ sets, tous les matchs sur écran géant, cuisine 100% maison, bières & cocktails. Good food, good drinks, good people.'
+      title: "Wall Street Fréjus — Pub, brasserie & bar à bières",
+      desc: "Pub, brasserie et bar à bières au 36 rue de l'Intendance à Fréjus. Cuisine maison, Delirium et Paulaner, concerts live et matchs sur grand écran. Du lundi au samedi dès 8h."
     },
     en: {
-      title: 'Wall Street — Pub Restaurant in Fréjus',
-      desc: 'Wall Street, bar · brasserie · pub restaurant in Fréjus. Live gigs & DJ sets, every match on the big screen, 100% homemade food, beers & cocktails. Good food, good drinks, good people.'
+      title: "Wall Street Fréjus — Pub, Brasserie & Beer Bar",
+      desc: "Pub, brasserie and beer bar at 36 rue de l'Intendance, Fréjus. Homemade food, Delirium and Paulaner, live gigs and matches on the big screen. Open Monday to Saturday from 8am."
     }
   };
 
