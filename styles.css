@@ -415,13 +415,14 @@ h1, h2, h3 { line-height: 1.05; }
   font-family: var(--font-cond);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: .1em;
-  font-size: 1.02rem;
-  padding: .95rem 1.4rem;
+  letter-spacing: .08em;
+  font-size: .92rem;
+  padding: .85rem 1.15rem;
   white-space: nowrap;
   box-shadow: 8px 0 20px rgba(210, 58, 80, .28);
 }
-.week-ticker__label-ico { width: 22px; height: 22px; flex: 0 0 auto; }
+.week-ticker__label-ico { width: 20px; height: 20px; flex: 0 0 auto; }
+.week-ticker__label-short { display: none; }
 .week-ticker__viewport {
   flex: 1 1 auto;
   min-width: 0;
@@ -462,8 +463,11 @@ h1, h2, h3 { line-height: 1.05; }
   .week-ticker:hover .week-ticker__dish { color: #fff; }
 }
 @media (max-width: 720px) {
-  .week-ticker__label { font-size: .82rem; padding: .75rem 1rem; letter-spacing: .07em; }
-  .week-ticker__label-ico { width: 18px; height: 18px; }
+  /* Phones: compact "Menu" label so the dishes get most of the strip */
+  .week-ticker__label { font-size: .8rem; padding: .7rem .75rem; letter-spacing: .06em; gap: .4rem; }
+  .week-ticker__label-full { display: none; }
+  .week-ticker__label-short { display: inline; }
+  .week-ticker__label-ico { width: 17px; height: 17px; }
   .week-ticker__day { font-size: .96rem; }
   .week-ticker__dish { font-size: .96rem; }
   .week-ticker__item { padding: 0 1.15rem; }
