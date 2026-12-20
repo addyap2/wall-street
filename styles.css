@@ -1339,6 +1339,9 @@ section { padding: clamp(2.25rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem); }
 .tour__poster { z-index: 0; }
 .tour__video { z-index: 1; background: transparent; }
 .tour__media .events__video-badge { z-index: 2; }
+.food__reel { gap: clamp(.8rem, 3vw, 1.6rem); }
+.food__reel .tour__media { width: min(300px, 44vw); }
+.food__reel .tour__media:nth-child(2) { margin-top: 2.5rem; }
 
 /* ---------- Food gallery (editorial mosaic + lightbox) ---------- */
 .food { max-width: var(--maxw); margin: 0 auto; }
