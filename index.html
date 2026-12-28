@@ -624,6 +624,7 @@
       { "@type": "Question", "name": "Diffusez-vous tous les matchs ?", "acceptedAnswer": { "@type": "Answer", "text": "On retransmet les grands matchs sur grand écran TV : rugby, foot, Ligue des Champions et les grands rendez-vous. Le programme du moment est sur nos réseaux." } },
       { "@type": "Question", "name": "Y a-t-il une terrasse ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui — une terrasse pour prendre un verre ou manger au soleil, à deux pas du centre de Fréjus." } },
       { "@type": "Question", "name": "Quels sont vos horaires ?", "acceptedAnswer": { "@type": "Answer", "text": "Du lundi au jeudi de 8h à minuit, vendredi et samedi de 8h à 1h. Fermé le dimanche." } },
+      { "@type": "Question", "name": "Quel est le plat du jour ?", "acceptedAnswer": { "@type": "Answer", "text": "Un plat maison chaque jour, du lundi au vendredi. Il est confirmé le matin même sur Instagram et sur le site. Un doute ? Appelez-nous au 04 98 13 54 45." } },
       { "@type": "Question", "name": "Où se trouve le Wall Street à Fréjus ?", "acceptedAnswer": { "@type": "Answer", "text": "Au 36 rue de l'Intendance, 83600 Fréjus." } },
       { "@type": "Question", "name": "Où lire les avis sur le Wall Street Fréjus ?", "acceptedAnswer": { "@type": "Answer", "text": "Les avis de nos clients sont sur notre fiche Google. Vous êtes déjà venu ? Votre avis nous aide aussi." } }
     ]
@@ -896,6 +897,8 @@
       <div class="week-menu__list">
         <span class="eyebrow" data-en="On this week">À déguster cette semaine</span>
         <h3 data-en="This week's menu">Menu de la semaine</h3>
+        <!-- A day not announced yet: <li … data-tbc> with <span class="wd-dish wd-dish--tbc">À confirmer le matin même</span>;
+             swap in the dish (and drop data-tbc / wd-dish--tbc) once it's posted. -->
         <!-- Pre-load the next week by adding a second <ul class="week-days" data-week="YYYY-MM-DD"> (its Monday)
              right below this one; the site shows the current week Mon–Fri and switches to the next from Saturday. -->
         <ul class="week-days" data-week="2026-12-21">
@@ -906,6 +909,9 @@
         </ul>
         <ul class="week-days" data-week="2026-12-28">
           <li data-day="1" data-date="2026-12-28"><span class="wd-day" data-en="Monday 28/12">Lundi 28/12</span><span class="wd-dish" data-en="Beef steak, Roquefort or pepper sauce, fries &amp; salad">Pavé de bœuf, sauce roquefort ou poivre, frites salade</span></li>
+          <li data-day="2" data-date="2026-12-29" data-tbc><span class="wd-day" data-en="Tuesday 29/12">Mardi 29/12</span><span class="wd-dish wd-dish--tbc" data-en="To be confirmed on the morning">À confirmer le matin même</span></li>
+          <li data-day="3" data-date="2026-12-30" data-tbc><span class="wd-day" data-en="Wednesday 30/12">Mercredi 30/12</span><span class="wd-dish wd-dish--tbc" data-en="To be confirmed on the morning">À confirmer le matin même</span></li>
+          <li data-day="4" data-date="2026-12-31" data-tbc><span class="wd-day" data-en="Thursday 31/12">Jeudi 31/12</span><span class="wd-dish wd-dish--tbc" data-en="To be confirmed on the morning">À confirmer le matin même</span></li>
         </ul>
         <p class="week-menu__note" data-en="The daily special changes every week — follow us for the next board.">Le plat du jour change chaque semaine — suivez-nous pour la prochaine ardoise.</p>
       </div>
@@ -1302,6 +1308,13 @@
           <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
         <div class="faq__a"><p data-en="Monday to Thursday 8am to midnight, Friday and Saturday 8am to 1am. Closed on Sundays.">Du lundi au jeudi de 8h à minuit, vendredi et samedi de 8h à 1h. Fermé le dimanche.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">
+          <span class="faq__q-text" data-en="What is today's dish of the day?">Quel est le plat du jour&nbsp;?</span>
+          <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="faq__a"><p data-en="A homemade dish of the day, Monday to Friday. It's confirmed on the morning of the day on <a class=&quot;text-link&quot; href=&quot;https://www.instagram.com/wallstreetfrejus/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Instagram</a> and on this site (<a class=&quot;text-link&quot; href=&quot;#menu&quot;>this week's menu</a>). Not sure? Call us on <a class=&quot;text-link&quot; href=&quot;tel:+33498135445&quot;>04 98 13 54 45</a>.">Un plat maison chaque jour, du lundi au vendredi. Il est confirmé le matin même sur <a class="text-link" href="https://www.instagram.com/wallstreetfrejus/" target="_blank" rel="noopener">Instagram</a> et ici sur le site (<a class="text-link" href="#menu">menu de la semaine</a>). Un doute&nbsp;? Appelez-nous au <a class="text-link" href="tel:+33498135445">04 98 13 54 45</a>.</p></div>
       </details>
       <details class="faq__item">
         <summary class="faq__q">

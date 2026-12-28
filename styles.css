@@ -743,6 +743,7 @@ section { padding: clamp(2.25rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem); }
   white-space: nowrap;
 }
 .wd-dish { font-weight: 700; color: var(--blue-ink); text-align: right; }
+.wd-dish--tbc { font-weight: 500; font-style: italic; opacity: .7; }
 .week-menu__note { margin-top: .9rem; font-size: .78rem; color: var(--ink-soft); font-style: italic; }
 @media (max-width: 720px) {
   .week-menu { grid-template-columns: 1fr; }
