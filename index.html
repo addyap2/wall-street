@@ -756,14 +756,26 @@
   })();
   </script>
   <!-- Hero loop: the source is assigned here so reduced-motion visitors keep
-       the still poster and download no video. -->
+       the still poster and download no video.
+       New Year takeover: 1–31 January 2027 the hero plays the "Bonne année 2027"
+       greeting and the Christmas pill reads "Bonne année 2027"; from
+       1 February it reverts to hero-loop.mp4 by itself. -->
   <script>
   (function(){
     try {
       var v = document.getElementById('heroVideo');
       if (!v) return;
+      var now = new Date();
+      var newYear = now >= new Date('2027-01-01T00:00:00') && now < new Date('2027-02-01T00:00:00');
+      var src = 'videos/hero-loop.mp4';
+      if (newYear) {
+        src = 'videos/bonne-annee-2027.mp4';
+        v.setAttribute('poster', 'videos/bonne-annee-2027-poster.jpg');
+        var g = document.querySelector('.xmas-greeting [data-en]');
+        if (g) { g.textContent = 'Bonne année 2027'; g.setAttribute('data-en', 'Happy New Year 2027'); }
+      }
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      v.setAttribute('src', 'videos/hero-loop.mp4');
+      v.setAttribute('src', src);
       v.setAttribute('preload', 'auto');
       v.load();
       var p = v.play();
