@@ -1713,3 +1713,6 @@ section { padding: clamp(2.25rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem); }
 @media (prefers-reduced-motion: reduce) {
   .hero__poster { transform: none !important; }
 }
+
+/* New Year takeover (January): the greeting video fills the hero art, so the neon plaque steps aside */
+.hero.is-newyear .hero__neon { display: none; }

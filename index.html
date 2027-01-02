@@ -770,6 +770,8 @@
       var src = 'videos/hero-loop.mp4';
       if (newYear) {
         src = 'videos/bonne-annee-2027.mp4';
+        var h = document.querySelector('.hero');
+        if (h) h.classList.add('is-newyear'); // hides the neon plaque so it doesn't cover the greeting
         v.setAttribute('poster', 'videos/bonne-annee-2027-poster.jpg');
         var g = document.querySelector('.xmas-greeting [data-en]');
         if (g) { g.textContent = 'Bonne année 2027'; g.setAttribute('data-en', 'Happy New Year 2027'); }
